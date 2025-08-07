@@ -1,0 +1,31 @@
+import { ChangeDetectorRef, EventEmitter, OnChanges } from '@angular/core';
+import { HistorySelectSettings } from '@app/modules/home/components/widget/lib/maps/map-models';
+export declare class HistorySelectorComponent implements OnChanges {
+    private cd;
+    settings: HistorySelectSettings;
+    minTime: number;
+    maxTime: number;
+    step: number;
+    anchors: any[];
+    useAnchors: boolean;
+    timeUpdated: EventEmitter<number>;
+    minTimeIndex: number;
+    maxTimeIndex: number;
+    speed: number;
+    index: number;
+    playing: boolean;
+    interval: any;
+    speeds: number[];
+    currentTime: any;
+    constructor(cd: ChangeDetectorRef);
+    ngOnChanges(): void;
+    play(): void;
+    reInit(): void;
+    pause(): void;
+    moveNext(): void;
+    movePrev(): void;
+    findIndex(value: number, array: number[]): number;
+    moveStart(): void;
+    moveEnd(): void;
+    changeIndex(index: number): void;
+}

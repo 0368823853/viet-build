@@ -1,0 +1,33 @@
+import { ChangeDetectorRef, OnDestroy, OnInit } from '@angular/core';
+import { Subject, Subscription } from 'rxjs';
+import { BreadCrumb } from './breadcrumb';
+import { ActivatedRoute, ActivatedRouteSnapshot, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { BroadcastService } from '@core/services/broadcast.service';
+import { ActiveComponentService } from '@core/services/active-component.service';
+import { UtilsService } from '@core/services/utils.service';
+import { MenuSection } from '@core/services/menu.models';
+import { MenuService } from '@core/services/menu.service';
+export declare class BreadcrumbComponent implements OnInit, OnDestroy {
+    private router;
+    private activatedRoute;
+    private broadcast;
+    private activeComponentService;
+    private cd;
+    private translate;
+    private menuService;
+    utils: UtilsService;
+    activeComponentValue: any;
+    updateBreadcrumbsSubscription: Subscription;
+    setActiveComponent(activeComponent: any): void;
+    breadcrumbs$: Subject<Array<BreadCrumb>>;
+    routerEventsSubscription: Subscription;
+    activeComponentSubscription: Subscription;
+    lastBreadcrumb$: import("rxjs").Observable<BreadCrumb>;
+    constructor(router: Router, activatedRoute: ActivatedRoute, broadcast: BroadcastService, activeComponentService: ActiveComponentService, cd: ChangeDetectorRef, translate: TranslateService, menuService: MenuService, utils: UtilsService);
+    ngOnInit(): void;
+    ngOnDestroy(): void;
+    private lastChild;
+    buildBreadCrumbs(route: ActivatedRouteSnapshot, availableMenuSections: MenuSection[], breadcrumbs?: Array<BreadCrumb>, lastChild?: ActivatedRouteSnapshot): Array<BreadCrumb>;
+    trackByBreadcrumbs(_index: number, breadcrumb: BreadCrumb): string;
+}

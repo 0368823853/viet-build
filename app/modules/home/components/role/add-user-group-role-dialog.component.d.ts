@@ -1,0 +1,31 @@
+import { AfterViewInit, OnInit } from '@angular/core';
+import { DialogComponent } from "@shared/components/dialog.component";
+import { Store } from "@ngrx/store";
+import { AppState } from "@core/core.state";
+import { Router } from "@angular/router";
+import { MatDialogRef } from "@angular/material/dialog";
+import { UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
+import { RoleService } from "@core/http/role.service";
+import { EntityType } from "../../../../shared/models/entity-type.models";
+import { RolesModels, RoleTypeUpperCase } from "@shared/models/roles.models";
+import { AddPermissionDialogData } from "@home/components/role/permission-dialog.component";
+export declare class AddUserGroupRoleDialogComponent extends DialogComponent<AddUserGroupRoleDialogComponent, boolean> implements AfterViewInit, OnInit {
+    protected store: Store<AppState>;
+    protected router: Router;
+    data: AddPermissionDialogData;
+    private roleService;
+    dialogRef: MatDialogRef<AddUserGroupRoleDialogComponent, boolean>;
+    fb: UntypedFormBuilder;
+    permissionFormGroup: UntypedFormGroup;
+    isAdd: boolean;
+    entityType: typeof EntityType;
+    role: RolesModels;
+    isContainGroupOwner: boolean;
+    protected readonly RoleTypeUpperCase: typeof RoleTypeUpperCase;
+    constructor(store: Store<AppState>, router: Router, data: AddPermissionDialogData, roleService: RoleService, dialogRef: MatDialogRef<AddUserGroupRoleDialogComponent, boolean>, fb: UntypedFormBuilder);
+    add(): void;
+    cancel(): void;
+    ngAfterViewInit(): void;
+    isRoleGroupSeleted(): boolean;
+    ngOnInit(): void;
+}

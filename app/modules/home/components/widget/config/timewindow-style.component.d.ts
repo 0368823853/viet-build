@@ -1,0 +1,22 @@
+import { OnInit, Renderer2, ViewContainerRef } from '@angular/core';
+import { ControlValueAccessor } from '@angular/forms';
+import { TimewindowStyle } from '@shared/models/widget-settings.models';
+import { MatButton } from '@angular/material/button';
+import { TbPopoverService } from '@shared/components/popover.service';
+import { Timewindow } from '@shared/models/time/time.models';
+export declare class TimewindowStyleComponent implements OnInit, ControlValueAccessor {
+    private popoverService;
+    private renderer;
+    private viewContainerRef;
+    disabled: boolean;
+    previewValue: Timewindow;
+    private modelValue;
+    private propagateChange;
+    constructor(popoverService: TbPopoverService, renderer: Renderer2, viewContainerRef: ViewContainerRef);
+    ngOnInit(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(value: TimewindowStyle): void;
+    openTimewindowStylePopup($event: Event, matButton: MatButton): void;
+}

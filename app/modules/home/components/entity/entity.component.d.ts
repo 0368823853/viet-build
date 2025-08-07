@@ -1,0 +1,36 @@
+import { BaseData, HasId } from '@shared/models/base-data';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { PageComponent } from '@shared/components/page.component';
+import { ChangeDetectorRef, EventEmitter, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { EntityAction } from '@home/models/entity/entity-component.models';
+import { EntityTableConfig } from '@home/models/entity/entities-table-config.models';
+import { PageLink } from '@shared/models/page/page-link';
+export declare abstract class EntityComponent<T extends BaseData<HasId>, P extends PageLink = PageLink, L extends BaseData<HasId> = T, C extends EntityTableConfig<T, P, L> = EntityTableConfig<T, P, L>> extends PageComponent implements OnInit {
+    protected store: Store<AppState>;
+    protected fb: UntypedFormBuilder;
+    protected entityValue: T;
+    protected entitiesTableConfigValue: C;
+    protected cd: ChangeDetectorRef;
+    entityForm: UntypedFormGroup;
+    isEditValue: boolean;
+    isDetailsPage: boolean;
+    set entitiesTableConfig(entitiesTableConfig: C);
+    get entitiesTableConfig(): C;
+    set isEdit(isEdit: boolean);
+    get isEdit(): boolean;
+    get isAdd(): boolean;
+    set entity(entity: T);
+    get entity(): T;
+    entityAction: EventEmitter<EntityAction<T>>;
+    protected constructor(store: Store<AppState>, fb: UntypedFormBuilder, entityValue: T, entitiesTableConfigValue: C, cd: ChangeDetectorRef);
+    ngOnInit(): void;
+    onEntityAction($event: Event, action: string): void;
+    updateFormState(): void;
+    entityFormValue(): any;
+    prepareFormValue(formValue: any): any;
+    protected setEntitiesTableConfig(entitiesTableConfig: C): void;
+    abstract buildForm(entity: T): UntypedFormGroup;
+    abstract updateForm(entity: T): any;
+}

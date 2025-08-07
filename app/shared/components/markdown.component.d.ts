@@ -1,0 +1,47 @@
+import { ChangeDetectorRef, ElementRef, EventEmitter, NgZone, OnChanges, Renderer2, SimpleChanges, Type, ViewContainerRef } from '@angular/core';
+import { HelpService } from '@core/services/help.service';
+import { MarkdownService } from 'ngx-markdown';
+import { DynamicComponentFactoryService } from '@core/services/dynamic-component-factory.service';
+export declare class TbMarkdownComponent implements OnChanges {
+    private help;
+    private cd;
+    private zone;
+    markdownService: MarkdownService;
+    private sharedModule;
+    private dynamicComponentFactoryService;
+    private renderer;
+    markdownContainer: ViewContainerRef;
+    fallbackElement: ElementRef<HTMLElement>;
+    data: string | undefined;
+    context: any;
+    additionalCompileModules: Type<any>[];
+    markdownClass: string | undefined;
+    containerClass: string | undefined;
+    style: {
+        [klass: string]: any;
+    };
+    applyDefaultMarkdownStyle: boolean;
+    additionalStyles: string[];
+    get lineNumbers(): boolean;
+    set lineNumbers(value: boolean);
+    get fallbackToPlainMarkdown(): boolean;
+    set fallbackToPlainMarkdown(value: boolean);
+    usePlainMarkdown: boolean;
+    ready: EventEmitter<void>;
+    private lineNumbersValue;
+    private fallbackToPlainMarkdownValue;
+    isMarkdownReady: boolean;
+    error: any;
+    private tbMarkdownInstanceComponentRef;
+    private tbMarkdownInstanceComponentType;
+    constructor(help: HelpService, cd: ChangeDetectorRef, zone: NgZone, markdownService: MarkdownService, sharedModule: Type<any>, dynamicComponentFactoryService: DynamicComponentFactoryService, renderer: Renderer2);
+    ngOnChanges(changes: SimpleChanges): void;
+    private render;
+    private handleError;
+    private plainMarkdown;
+    private handlePlugins;
+    private setPluginClass;
+    private handleImages;
+    private sanitizeCurlyBraces;
+    private destroyMarkdownInstanceResources;
+}

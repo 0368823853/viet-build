@@ -1,0 +1,30 @@
+import { ComponentRef, OnInit } from '@angular/core';
+import { PageComponent } from '@shared/components/page.component';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MenuService } from '@core/services/menu.service';
+import { Observable } from 'rxjs';
+import { MenuSection } from '@core/services/menu.models';
+import { ActiveComponentService } from '@core/services/active-component.service';
+import { TbAnchorComponent } from '@shared/components/tb-anchor.component';
+export declare class RouterTabsComponent extends PageComponent implements OnInit {
+    protected store: Store<AppState>;
+    protected activatedRoute: ActivatedRoute;
+    router: Router;
+    private menuService;
+    protected activeComponentService: ActiveComponentService;
+    tabsHeaderComponentAnchor: TbAnchorComponent;
+    tabsHeaderComponentRef: ComponentRef<any>;
+    hideCurrentTabs: boolean;
+    replaceUrl: boolean;
+    tabs$: Observable<Array<MenuSection>>;
+    constructor(store: Store<AppState>, activatedRoute: ActivatedRoute, router: Router, menuService: MenuService, activeComponentService: ActiveComponentService);
+    ngOnInit(): void;
+    activeComponentChanged(activeComponent: any): void;
+    protected getSectionPath(activatedRoute: ActivatedRoute): string;
+    protected buildTabs(activatedRoute: ActivatedRoute, sections: MenuSection[]): Array<MenuSection>;
+    private buildTabsForRoutes;
+    protected findRootSection(sections: MenuSection[], sectionPath: string): MenuSection;
+    private buildTabsHeaderComponent;
+}

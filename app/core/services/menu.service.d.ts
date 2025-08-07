@@ -1,0 +1,50 @@
+import { Store } from '@ngrx/store';
+import { AppState } from '../core.state';
+import { HomeSection, MenuId, MenuSection } from '@core/services/menu.models';
+import { Observable } from 'rxjs';
+import { AuthState } from '@core/auth/auth.models';
+import { Router } from '@angular/router';
+import { UserPermissionsService } from "@core/http/user-permissions.service";
+import { CustomMenuConfig, CustomMenuType } from '@app/shared/models/custom-menu.model';
+import { CustomMenuService } from '../http/custom-menu.service';
+export declare class MenuService {
+    private store;
+    private router;
+    private userPermission;
+    private customMenuService;
+    private currentMenuSections;
+    private menuSections$;
+    private homeSections$;
+    private availableMenuSections$;
+    private availableMenuLinks$;
+    currentAuthState: AuthState;
+    private customMenuConfig;
+    private customMenuConfigPromise;
+    constructor(store: Store<AppState>, router: Router, // Bkav PhucDVb: IOTT-235
+    userPermission: UserPermissionsService, //Bkav HoanNTh: IOTT-2383
+    customMenuService: CustomMenuService);
+    initAllowedRoutes(): Promise<void>;
+    private mapMenuSectionToMenuReference;
+    private loadAllowedRoutes;
+    private buildMenu;
+    getMenuDefaults(scope: CustomMenuType): Array<MenuSection>;
+    private updateOpenedMenuSections;
+    private allMenuLinks;
+    private allMenuSections;
+    menuSections(): Observable<Array<MenuSection>>;
+    homeSections(): Observable<Array<HomeSection>>;
+    availableMenuLinks(): Observable<Array<MenuSection>>;
+    availableMenuSections(): Observable<Array<MenuSection>>;
+    menuLinkById(id: MenuId | string): Observable<MenuSection | undefined>;
+    menuLinksByIds(ids: string[]): Observable<Array<MenuSection>>;
+    private hasReadEntityPermission;
+    private hasGenericReadPermission;
+    getCurrentMenuSections(): MenuSection[];
+    private setAllowedRoutes;
+    private extractAllowedRoutes;
+    private mapCustomMenuConfigToMenuSections;
+    private mapCustomMenuItemToMenuSection;
+    private buildIdFramePath;
+    refreshMenu(): void;
+    getCustomMenuConfig$(): Observable<CustomMenuConfig | null>;
+}

@@ -1,0 +1,34 @@
+import { AuditLogTableConfig } from '@home/components/audit-log/audit-log-table-config';
+import { AuditLog, AuditLogMode } from '@shared/models/audit-log.models';
+import { AuditLogService } from '@core/http/audit-log.service';
+import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
+import { EntityId } from '@shared/models/id/entity-id';
+import { UserId } from '@shared/models/id/user-id';
+import { CustomerId } from '@shared/models/id/customer-id';
+import { Store } from "@ngrx/store";
+import { AppState } from "@core/core.state";
+import { AttributeService } from "@core/http/attribute.service";
+export declare class BkavAuditLogTableConfig extends AuditLogTableConfig {
+    protected auditLogService: AuditLogService;
+    protected translate: TranslateService;
+    protected datePipe: DatePipe;
+    protected dialog: MatDialog;
+    protected auditLogMode: AuditLogMode;
+    entityId: EntityId;
+    userId: UserId;
+    customerId: CustomerId;
+    private attributeService;
+    protected store: Store<AppState>;
+    createdTimeColumnTitle: string;
+    userNameColumnTitle: string;
+    contentColumnTitle: string;
+    typeColumnTitle: string;
+    constructor(auditLogService: AuditLogService, translate: TranslateService, datePipe: DatePipe, dialog: MatDialog, auditLogMode: AuditLogMode, entityId: EntityId, userId: UserId, customerId: CustomerId, attributeService: AttributeService, store: Store<AppState>, updateOnInit?: boolean, pageMode?: boolean);
+    configureColumns(): void;
+    getContentEntity(auditLog: AuditLog): string;
+    configureCellActionDescriptors(): void;
+    getUserName(auditLog: AuditLog): any;
+    showAuditLogDetails(entity: AuditLog): void;
+}

@@ -1,0 +1,30 @@
+import { ValueSourceProperty } from '@home/components/widget/lib/settings/common/value-source.component';
+import { EventEmitter, OnInit } from '@angular/core';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { PageComponent } from '@shared/components/page.component';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { TranslateService } from '@ngx-translate/core';
+import { IAliasController } from '@core/api/widget-api.models';
+import { DataKeysCallbacks } from '@home/components/widget/config/data-keys.component.models';
+import { Datasource } from '@shared/models/widget.models';
+export declare class TickValueComponent extends PageComponent implements OnInit, ControlValueAccessor {
+    protected store: Store<AppState>;
+    private translate;
+    private fb;
+    disabled: boolean;
+    aliasController: IAliasController;
+    dataKeyCallbacks: DataKeysCallbacks;
+    datasource: Datasource;
+    removeTickValue: EventEmitter<any>;
+    private modelValue;
+    private propagateChange;
+    tickValueFormGroup: UntypedFormGroup;
+    constructor(store: Store<AppState>, translate: TranslateService, fb: UntypedFormBuilder);
+    ngOnInit(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(value: ValueSourceProperty): void;
+    private updateModel;
+}

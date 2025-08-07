@@ -1,0 +1,34 @@
+import { OnInit, Renderer2, ViewContainerRef } from '@angular/core';
+import { ControlValueAccessor, UntypedFormControl } from '@angular/forms';
+import { DateFormatSettings } from '@shared/models/widget-settings.models';
+import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { TbPopoverService } from '@shared/components/popover.service';
+export declare class DateFormatSelectComponent implements OnInit, ControlValueAccessor {
+    private translate;
+    private date;
+    private popoverService;
+    private renderer;
+    private viewContainerRef;
+    customFormatButton: MatButton;
+    disabled: boolean;
+    excludeLastUpdateAgo: boolean;
+    includeAuto: boolean;
+    dateFormatList: DateFormatSettings[];
+    dateFormatsCompare: (df1: DateFormatSettings, df2: DateFormatSettings) => boolean;
+    dateFormatFormControl: UntypedFormControl;
+    modelValue: DateFormatSettings;
+    private propagateChange;
+    private formatCache;
+    constructor(translate: TranslateService, date: DatePipe, popoverService: TbPopoverService, renderer: Renderer2, viewContainerRef: ViewContainerRef);
+    ngOnInit(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(value: DateFormatSettings): void;
+    updateModel(value: DateFormatSettings): void;
+    dateFormatDisplayValue(value: DateFormatSettings): string;
+    openDateFormatSettingsPopup($event: Event, matButton: MatButton): void;
+    openAutoFormatSettingsPopup($event: Event, matButton: MatButton): void;
+}

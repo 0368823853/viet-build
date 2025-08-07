@@ -1,0 +1,30 @@
+import { EventEmitter, OnInit } from '@angular/core';
+import { Notification, NotificationType } from '@shared/models/notification.models';
+import { UtilsService } from '@core/services/utils.service';
+import { Router } from '@angular/router';
+export declare class NotificationComponent implements OnInit {
+    private utils;
+    private router;
+    notification: Notification;
+    onClose: () => void;
+    markAsRead: EventEmitter<string>;
+    preview: boolean;
+    showIcon: boolean;
+    showButton: boolean;
+    buttonLabel: string;
+    hideMarkAsReadButton: boolean;
+    notificationType: typeof NotificationType;
+    notificationTypeIcons: Map<NotificationType, string>;
+    alarmSeverityTranslations: Map<import("@shared/models/alarm.models").AlarmSeverity, string>;
+    currentDate: number;
+    title: string;
+    message: string;
+    constructor(utils: UtilsService, router: Router);
+    ngOnInit(): void;
+    markRead($event: Event): void;
+    navigate($event: Event): void;
+    alarmColorSeverity(alpha: number): string;
+    notificationColor(): string;
+    notificationBackgroundColor(): string;
+    notificationIconColor(): object;
+}

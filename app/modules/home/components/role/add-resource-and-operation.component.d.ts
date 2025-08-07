@@ -1,0 +1,31 @@
+import { EventEmitter } from '@angular/core';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup } from "@angular/forms";
+import { DeviceProfileService } from "@core/http/device-profile.service";
+import { Permission } from "@home/components/role/add-role-dialog.component";
+import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+export declare class AddResourceAndOperationComponent implements ControlValueAccessor {
+    fb: UntypedFormBuilder;
+    private deviceProfileService;
+    resource: string[];
+    operations: string[];
+    permissions: Array<Permission>;
+    resourceSelect: string;
+    permission: Permission;
+    reverseResourcePermissionMap: Map<string, string>;
+    readonly resourcePermissionTranslationMap: Map<string, string>;
+    readonly operationPermissionTranslationMap: Map<string, string>;
+    permissionForm: UntypedFormGroup;
+    operationSelect: string[];
+    entityChanged: EventEmitter<Permission[]>;
+    private propagateChange;
+    disabled: boolean;
+    constructor(fb: UntypedFormBuilder, deviceProfileService: DeviceProfileService);
+    clickResource(resource: string): void;
+    formatData(operation: string[]): void;
+    writeValue(value: Permission | null): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    removeOperation(operation: string): void;
+    onOptionSelected(event: MatAutocompleteSelectedEvent): void;
+    setDisabledState(isDisabled: boolean): void;
+}

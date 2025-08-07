@@ -1,0 +1,30 @@
+import { OnDestroy } from '@angular/core';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { AttributesNameValueMap } from './lwm2m-profile-config.models';
+export declare class Lwm2mAttributesComponent implements ControlValueAccessor, OnDestroy {
+    private dialog;
+    private fb;
+    attributesFormGroup: UntypedFormGroup;
+    private requiredValue;
+    private destroy$;
+    isAttributeTelemetry: boolean;
+    modelName: string;
+    disabled: boolean;
+    isResource: boolean;
+    set required(value: boolean);
+    private propagateChange;
+    constructor(dialog: MatDialog, fb: UntypedFormBuilder);
+    ngOnDestroy(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(value: AttributesNameValueMap | null): void;
+    get attributesValueMap(): AttributesNameValueMap;
+    isDisableBtn(): boolean;
+    isEmpty(): boolean;
+    get tooltipSetAttributesTelemetry(): string;
+    get tooltipButton(): string;
+    get iconButton(): string;
+    editAttributesLwm2m: ($event: Event) => void;
+}

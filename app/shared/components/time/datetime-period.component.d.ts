@@ -1,0 +1,28 @@
+import { OnInit } from '@angular/core';
+import { ControlValueAccessor } from '@angular/forms';
+import { FixedWindow } from '@shared/models/time/time.models';
+import { MatFormFieldAppearance, SubscriptSizing } from '@angular/material/form-field';
+export declare class DatetimePeriodComponent implements OnInit, ControlValueAccessor {
+    disabled: boolean;
+    subscriptSizing: SubscriptSizing;
+    appearance: MatFormFieldAppearance;
+    modelValue: FixedWindow;
+    startDate: Date;
+    endDate: Date;
+    endTime: any;
+    maxStartDate: Date;
+    minEndDate: Date;
+    maxEndDate: Date;
+    changePending: boolean;
+    private propagateChange;
+    constructor();
+    ngOnInit(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(datePeriod: FixedWindow): void;
+    updateView(): void;
+    updateMinMaxDates(): void;
+    onStartDateChange(): void;
+    onEndDateChange(): void;
+}

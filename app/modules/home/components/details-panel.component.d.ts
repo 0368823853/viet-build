@@ -1,0 +1,36 @@
+import { ChangeDetectorRef, EventEmitter, OnDestroy } from '@angular/core';
+import { PageComponent } from '@shared/components/page.component';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { UntypedFormGroup } from '@angular/forms';
+export declare class DetailsPanelComponent extends PageComponent implements OnDestroy {
+    protected store: Store<AppState>;
+    private cd;
+    headerHeightPx: number;
+    headerTitle: string;
+    headerSubtitle: string;
+    isReadOnly: boolean;
+    isAlwaysEdit: boolean;
+    isShowSearch: boolean;
+    backgroundColor: string;
+    showCloseDetails: boolean;
+    private theFormValue;
+    private formSubscription;
+    set theForm(value: UntypedFormGroup);
+    get theForm(): UntypedFormGroup;
+    closeDetails: EventEmitter<void>;
+    toggleDetailsEditMode: EventEmitter<boolean>;
+    applyDetails: EventEmitter<void>;
+    closeSearch: EventEmitter<void>;
+    isEditValue: boolean;
+    showSearchPane: boolean;
+    isEditChange: EventEmitter<boolean>;
+    get isEdit(): boolean;
+    set isEdit(val: boolean);
+    constructor(store: Store<AppState>, cd: ChangeDetectorRef);
+    ngOnDestroy(): void;
+    onCloseDetails(): void;
+    onToggleDetailsEditMode(): void;
+    onApplyDetails(): void;
+    onToggleSearch(): void;
+}

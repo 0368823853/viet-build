@@ -1,0 +1,23 @@
+import { ChangeDetectorRef, EventEmitter, OnInit } from '@angular/core';
+import { ControlValueAccessor, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { TimeSeriesChartStateSettings, TimeSeriesChartStateSourceType } from '@home/components/widget/lib/chart/time-series-chart.models';
+export declare class TimeSeriesChartStateRowComponent implements ControlValueAccessor, OnInit {
+    private fb;
+    private cd;
+    TimeSeriesChartStateSourceType: typeof TimeSeriesChartStateSourceType;
+    timeSeriesStateSourceTypes: TimeSeriesChartStateSourceType[];
+    timeSeriesStateSourceTypeTranslations: Map<TimeSeriesChartStateSourceType, string>;
+    disabled: boolean;
+    stateRemoved: EventEmitter<any>;
+    stateFormGroup: UntypedFormGroup;
+    modelValue: TimeSeriesChartStateSettings;
+    private propagateChange;
+    constructor(fb: UntypedFormBuilder, cd: ChangeDetectorRef);
+    ngOnInit(): void;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState(isDisabled: boolean): void;
+    writeValue(value: TimeSeriesChartStateSettings): void;
+    private updateValidators;
+    private updateModel;
+}

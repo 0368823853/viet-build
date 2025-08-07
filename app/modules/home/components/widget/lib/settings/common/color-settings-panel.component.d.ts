@@ -1,0 +1,38 @@
+import { EventEmitter, OnInit } from '@angular/core';
+import { PageComponent } from '@shared/components/page.component';
+import { ColorSettings, ColorType } from '@shared/models/widget-settings.models';
+import { TbPopoverComponent } from '@shared/components/popover.component';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { WidgetService } from '@core/http/widget.service';
+import { ColorSettingsComponent } from '@home/components/widget/lib/settings/common/color-settings.component';
+import { IAliasController } from '@core/api/widget-api.models';
+import { DataKeysCallbacks } from '@home/components/widget/config/data-keys.component.models';
+import { Datasource } from '@shared/models/widget.models';
+export declare class ColorSettingsPanelComponent extends PageComponent implements OnInit {
+    private fb;
+    private widgetService;
+    protected store: Store<AppState>;
+    colorSettings: ColorSettings;
+    popover: TbPopoverComponent<ColorSettingsPanelComponent>;
+    settingsComponents: ColorSettingsComponent[];
+    colorSettingsApplied: EventEmitter<ColorSettings>;
+    aliasController: IAliasController;
+    dataKeyCallbacks: DataKeysCallbacks;
+    datasource: Datasource;
+    rangeAdvancedMode: boolean;
+    gradientAdvancedMode: boolean;
+    minValue: number;
+    maxValue: number;
+    colorType: typeof ColorType;
+    colorTypes: ColorType[];
+    colorTypeTranslationsMap: Map<ColorType, string>;
+    colorSettingsFormGroup: UntypedFormGroup;
+    functionScopeVariables: string[];
+    constructor(fb: UntypedFormBuilder, widgetService: WidgetService, store: Store<AppState>);
+    ngOnInit(): void;
+    copyColorSettings(comp: ColorSettingsComponent): void;
+    cancel(): void;
+    applyColorSettings(): void;
+}

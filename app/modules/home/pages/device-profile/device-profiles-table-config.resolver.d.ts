@@ -1,0 +1,34 @@
+import { ActivatedRouteSnapshot, Resolve, Router } from '@angular/router';
+import { EntityTableConfig, HeaderActionDescriptor } from '@home/models/entity/entities-table-config.models';
+import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { EntityAction } from '@home/models/entity/entity-component.models';
+import { DialogService } from '@core/services/dialog.service';
+import { DeviceProfile } from '@shared/models/device.models';
+import { DeviceProfileService } from '@core/http/device-profile.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ImportExportService } from '@shared/import-export/import-export.service';
+import { HomeDialogsService } from '@home/dialogs/home-dialogs.service';
+import { BreakpointObserver } from "@angular/cdk/layout";
+export declare class DeviceProfilesTableConfigResolver implements Resolve<EntityTableConfig<DeviceProfile>> {
+    private deviceProfileService;
+    private importExport;
+    private homeDialogs;
+    private translate;
+    private datePipe;
+    private dialogService;
+    private router;
+    private dialog;
+    private breakpointObserver;
+    private readonly config;
+    private solutionId;
+    constructor(deviceProfileService: DeviceProfileService, importExport: ImportExportService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, dialogService: DialogService, router: Router, dialog: MatDialog, breakpointObserver: BreakpointObserver);
+    resolve(route: ActivatedRouteSnapshot): EntityTableConfig<DeviceProfile>;
+    configureAddActions(): Array<HeaderActionDescriptor>;
+    addDeviceProfile(): void;
+    setDefaultDeviceProfile($event: Event, deviceProfile: DeviceProfile): void;
+    private openDeviceProfile;
+    importDeviceProfile($event: Event): void;
+    exportDeviceProfile($event: Event, deviceProfile: DeviceProfile): void;
+    onDeviceProfileAction(action: EntityAction<DeviceProfile>): boolean;
+}

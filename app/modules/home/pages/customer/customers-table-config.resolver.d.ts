@@ -1,0 +1,33 @@
+import { ActivatedRouteSnapshot, Resolve, Router, RouterStateSnapshot } from '@angular/router';
+import { EntityTableConfig } from '@home/models/entity/entities-table-config.models';
+import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { EntityAction } from '@home/models/entity/entity-component.models';
+import { Customer } from '@app/shared/models/customer.model';
+import { CustomerService } from '@app/core/http/customer.service';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { HomeDialogsService } from '@home/dialogs/home-dialogs.service';
+import { Observable } from "rxjs";
+export declare class CustomersTableConfigResolver implements Resolve<EntityTableConfig<Customer>> {
+    protected customerService: CustomerService;
+    protected homeDialogs: HomeDialogsService;
+    protected translate: TranslateService;
+    protected datePipe: DatePipe;
+    protected router: Router;
+    protected store: Store<AppState>;
+    protected readonly config: EntityTableConfig<Customer>;
+    constructor(customerService: CustomerService, homeDialogs: HomeDialogsService, translate: TranslateService, datePipe: DatePipe, router: Router, store: Store<AppState>);
+    resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<EntityTableConfig<Customer>> | Promise<EntityTableConfig<Customer>> | EntityTableConfig<Customer>;
+    private openCustomer;
+    manageCustomerUsers($event: Event, customer: Customer): void;
+    manageCustomerAssets($event: Event, customer: Customer): void;
+    manageCustomerDevices($event: Event, customer: Customer): void;
+    manageCustomerDashboards($event: Event, customer: Customer): void;
+    manageCustomerEdges($event: Event, customer: Customer): void;
+    onCustomerAction(action: EntityAction<Customer>, config: EntityTableConfig<Customer>): boolean;
+    manageCustomerConfigure(): void;
+    configureTableFunction(): void;
+    setTableTitle(customer?: Customer): void;
+    configureDeleteDialog(): void;
+}

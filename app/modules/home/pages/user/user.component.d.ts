@@ -1,0 +1,30 @@
+import { ChangeDetectorRef } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+import { EntityComponent } from '../../components/entity/entity.component';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { User } from '@shared/models/user.model';
+import { Authority } from '@shared/models/authority.enum';
+import { EntityTableConfig } from '@home/models/entity/entities-table-config.models';
+import { TranslateService } from '@ngx-translate/core';
+import { UserPermissionsService } from "@core/http/user-permissions.service";
+export declare class UserComponent extends EntityComponent<User> {
+    protected store: Store<AppState>;
+    protected entityValue: User;
+    protected entitiesTableConfigValue: EntityTableConfig<User>;
+    fb: UntypedFormBuilder;
+    protected cd: ChangeDetectorRef;
+    protected translate: TranslateService;
+    protected userPermissionService: UserPermissionsService;
+    authority: typeof Authority;
+    loginAsUserEnabled$: import("rxjs").Observable<boolean>;
+    constructor(store: Store<AppState>, entityValue: User, entitiesTableConfigValue: EntityTableConfig<User>, fb: UntypedFormBuilder, cd: ChangeDetectorRef, translate: TranslateService, userPermissionService: UserPermissionsService);
+    hideDelete(): boolean;
+    isUserCredentialsEnabled(): boolean;
+    isUserCredentialPresent(): boolean;
+    buildForm(entity: User): UntypedFormGroup;
+    updateForm(entity: User): void;
+    onUserIdCopied($event: any): void;
+    checkAddToGroup(): boolean;
+    checkLoginAsCustomer(): boolean;
+}

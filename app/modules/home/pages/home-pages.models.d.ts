@@ -1,0 +1,15 @@
+import { BreadCrumbLabelFunction } from '@shared/components/breadcrumb';
+import { EntityDetailsPageComponent } from '@home/components/entity/entity-details-page.component';
+import { EntitiesTableComponent } from "@home/components/entity/entities-table.component";
+import { ActivatedRouteSnapshot } from "@angular/router";
+export declare const entityDetailsPageBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntityDetailsPageComponent>;
+export declare const groupUserPagesBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const groupCustomerPagesBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const parentGroupCustomerPagesBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const groupDevicePageBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const customerPagesBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const groupDashboardPageBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare const solutionPagesBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;
+export declare function findParamIdInRoute(route: ActivatedRouteSnapshot, name: string, skipLevel?: number): any;
+export declare function isValidUUID(id: string): boolean;
+export declare const groupAssetPageBreadcrumbLabelFunction: BreadCrumbLabelFunction<EntitiesTableComponent>;

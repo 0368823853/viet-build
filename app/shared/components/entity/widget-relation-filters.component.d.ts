@@ -1,0 +1,28 @@
+import { OnDestroy, OnInit } from '@angular/core';
+import { ControlValueAccessor, UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
+import { AliasEntityType, EntityType } from '@shared/models/entity-type.models';
+import { RelationEntityTypeFilter } from '@shared/models/relation.models';
+import { PageComponent } from '@shared/components/page.component';
+import { Store } from '@ngrx/store';
+import { AppState } from '@core/core.state';
+export declare class WidgetRelationFiltersComponent extends PageComponent implements ControlValueAccessor, OnInit, OnDestroy {
+    protected store: Store<AppState>;
+    private fb;
+    disabled: boolean;
+    allowedEntityTypes: Array<EntityType | AliasEntityType>;
+    relationFiltersFormGroup: UntypedFormGroup;
+    private destroy$;
+    private propagateChange;
+    constructor(store: Store<AppState>, fb: UntypedFormBuilder);
+    ngOnInit(): void;
+    ngOnDestroy(): void;
+    get relationFiltersFormArray(): UntypedFormArray;
+    registerOnChange(fn: any): void;
+    registerOnTouched(fn: any): void;
+    setDisabledState?(isDisabled: boolean): void;
+    writeValue(filters: Array<RelationEntityTypeFilter>): void;
+    removeFilter(index: number): void;
+    addFilter(): void;
+    private createRelationFilterFormGroup;
+    private updateModel;
+}

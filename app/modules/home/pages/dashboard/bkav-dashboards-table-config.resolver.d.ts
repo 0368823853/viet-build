@@ -1,0 +1,68 @@
+import { DashboardsTableConfigResolver } from "@home/pages/dashboard/dashboards-table-config.resolver";
+import { CellActionDescriptor, EntityTableColumn, EntityTableConfig, GroupActionDescriptor } from "@home/models/entity/entities-table-config.models";
+import { Dashboard, DashboardInfo, DashboardInfoHasGroup } from "@shared/models/dashboard.models";
+import { ActivatedRouteSnapshot, Router } from "@angular/router";
+import { Observable } from "rxjs";
+import { Store } from "@ngrx/store";
+import { Customer } from "@shared/models/customer.model";
+import { AppState } from "@core/core.state";
+import { DashboardService } from "@core/http/dashboard.service";
+import { CustomerService } from "@core/http/customer.service";
+import { EdgeService } from "@core/http/edge.service";
+import { DialogService } from "@core/services/dialog.service";
+import { HomeDialogsService } from "@home/dialogs/home-dialogs.service";
+import { TranslateService } from "@ngx-translate/core";
+import { EntityGroupsService } from "@core/http/entity-groups.service";
+import { DatePipe } from "@angular/common";
+import { MatDialog } from "@angular/material/dialog";
+import { EntityGroupInfo } from "@shared/models/entity-group.models";
+import { EntityAction } from "@home/models/entity/entity-component.models";
+import { TenantService } from "@core/http/tenant.service";
+import { UtilsService } from "@core/services/utils.service";
+import { BreakpointObserver } from "@angular/cdk/layout";
+import { ImportExportService } from "@shared/import-export/import-export.service";
+import { UserPermissionsService } from "@core/http/user-permissions.service";
+import { AuthState } from "@core/auth/auth.models";
+import { AuthUser } from "@shared/models/user.model";
+export declare class BkavDashboardsTableConfigResolver extends DashboardsTableConfigResolver {
+    protected store: Store<AppState>;
+    protected dashboardService: DashboardService;
+    protected customerService: CustomerService;
+    protected edgeService: EdgeService;
+    protected dialogService: DialogService;
+    protected homeDialogs: HomeDialogsService;
+    protected importExport: ImportExportService;
+    protected translate: TranslateService;
+    protected entityGroupService: EntityGroupsService;
+    protected datePipe: DatePipe;
+    protected router: Router;
+    protected dialog: MatDialog;
+    protected tenantSerivce: TenantService;
+    protected utils: UtilsService;
+    protected breakpointObserver: BreakpointObserver;
+    protected userPermissionService: UserPermissionsService;
+    dashboardGroupId: string;
+    private group;
+    private hasPermission;
+    private customerIdParam;
+    authState: AuthState;
+    authUser: AuthUser;
+    constructor(store: Store<AppState>, dashboardService: DashboardService, customerService: CustomerService, edgeService: EdgeService, dialogService: DialogService, homeDialogs: HomeDialogsService, importExport: ImportExportService, translate: TranslateService, entityGroupService: EntityGroupsService, datePipe: DatePipe, router: Router, dialog: MatDialog, tenantSerivce: TenantService, utils: UtilsService, breakpointObserver: BreakpointObserver, userPermissionService: UserPermissionsService);
+    configureColumns(dashboardScope: string): Array<EntityTableColumn<DashboardInfo | DashboardInfoHasGroup>>;
+    configureTenantCellActions(dashboardScope: string, actions: Array<CellActionDescriptor<DashboardInfo>>): void;
+    updateColumns(): void;
+    openDashboard($event: Event, dashboard: DashboardInfo): void;
+    configureEntityFunctions(dashboardScope: string): void;
+    resolve(route: ActivatedRouteSnapshot): Observable<EntityTableConfig<DashboardInfo | Dashboard>>;
+    setHeaderComponent(): void;
+    configureTableTitle(parentCustomer: Customer): void;
+    onDashboardAction(action: EntityAction<DashboardInfo>): boolean;
+    manageOwnerAndGroups($event: Event, dashboardInfo: DashboardInfoHasGroup): void;
+    /**
+     * Bkav HienDTk: get group IOTT-364
+     */
+    getGroup(): EntityGroupInfo;
+    configureGroupActions(dashboardScope: string): Array<GroupActionDescriptor<DashboardInfo>>;
+    manageOwner($event: MouseEvent, entityIds: Array<DashboardInfo>): void;
+    checkDashboardDetailsReadonly(): boolean;
+}
